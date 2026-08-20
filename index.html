@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iplayer</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 自定义无边框标题栏 -->
+      <header id="titlebar" data-tauri-drag-region>
+        <div class="titlebar-left" data-tauri-drag-region>
+          <span class="logo" data-tauri-drag-region>▶</span>
+          <span class="app-name" data-tauri-drag-region>iplayer</span>
+        </div>
+        <div class="titlebar-right">
+          <button id="btn-minimize" class="tb-btn" title="最小化" aria-label="最小化">–</button>
+          <button id="btn-maximize" class="tb-btn" title="最大化" aria-label="最大化">□</button>
+          <button id="btn-close" class="tb-btn tb-close" title="关闭" aria-label="关闭">×</button>
+        </div>
+      </header>
+
+      <!-- 视频 / 空状态主区域 -->
+      <main id="stage">
+        <div id="empty-state" class="visible">
+          <div class="empty-icon">▶</div>
+          <p class="empty-title">拖拽视频文件到窗口，或点击下方按钮打开</p>
+          <p class="empty-hint">支持 mpv 可解码的所有格式（MP4 / MKV / AVI / WebM / MOV …）</p>
+        </div>
+        <div id="now-playing" class="hidden">
+          <div class="np-title" id="np-title">未播放</div>
+          <div class="np-sub" id="np-sub">等待播放…</div>
+        </div>
+      </main>
+
+      <!-- 底部控制栏 -->
+      <footer id="controlbar">
+        <div class="progress-row">
+          <span id="time-current" class="time-label">00:00</span>
+          <input id="progress" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度" />
+          <span id="time-total" class="time-label">00:00</span>
+        </div>
+        <div class="buttons-row">
+          <div class="left">
+            <button id="btn-open" class="ctl-btn" title="打开文件" aria-label="打开文件">⤢</button>
+          </div>
+          <div class="center">
+            <button id="btn-prev" class="ctl-btn" title="上一首/后退 5s" aria-label="后退 5 秒">⏮</button>
+            <button id="btn-play" class="ctl-btn ctl-primary" title="播放 / 暂停（空格）" aria-label="播放或暂停">▶</button>
+            <button id="btn-stop" class="ctl-btn" title="停止" aria-label="停止">⏹</button>
+            <button id="btn-next" class="ctl-btn" title="前进 5s" aria-label="前进 5 秒">⏭</button>
+          </div>
+          <div class="right">
+            <button id="btn-mute" class="ctl-btn" title="静音（M）" aria-label="静音">🔊</button>
+            <input id="volume" type="range" min="0" max="100" value="80" step="1" aria-label="音量" />
+            <button id="btn-fullscreen" class="ctl-btn" title="全屏（F）" aria-label="全屏">⛶</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
