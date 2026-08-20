@@ -41,7 +41,34 @@ npm run tauri dev
 | `npm run dev` | 仅启动 Vite 前端 |
 | `npm run tauri dev` | 启动完整桌面应用（开发） |
 | `npm run build` | 构建前端产物 |
-| `npm run tauri build` | 打包 Windows 安装包（Phase 4） |
+| `npm run tauri build -- --no-bundle` | 仅编译 release 可执行文件（免安装版） |
+| `npm run tauri build` | 打包 Windows 安装包（NSIS，Phase 4 待完成） |
+
+## 免安装便携版
+
+无需安装、双击即可运行的便携版，输出到 `release/` 目录：
+
+```bash
+# 1. 编译 release 可执行文件
+npm run tauri build -- --no-bundle
+
+# 2. 组装 release/ 目录（脚本在仓库 scripts/make-release.ps1）
+./scripts/make-release.ps1
+```
+
+组装后的目录结构：
+
+```text
+release/
+├── iplayer.exe          # 主程序（双击运行）
+├── mpv\                 # 播放内核（便携构建，随程序分发）
+│   ├── mpv.exe
+│   ├── d3dcompiler_43.dll
+│   └── fonts.conf
+└── 使用说明.txt
+```
+
+> 便携版通过 `bundled_mpv_exe()` 探测主程序同目录下的 `mpv\mpv.exe` 或 `mpv.exe`，无需在目标机器安装 mpv 或配置环境变量。整个 `release/` 文件夹可拷贝到任意 Windows x64 机器运行。
 
 ## 项目结构
 

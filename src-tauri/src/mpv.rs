@@ -148,10 +148,10 @@ impl MpvProcess {
     }
 }
 
-/// 定位 mpv 可执行文件：
+/// 定位 mpv 可执行文件（依次尝试）：
 /// 1. 环境变量 `IPLAYER_MPV_PATH`（显式指定 mpv.exe）
-/// 2. PATH 中的 `mpv`
-/// 3. （Phase 4）打包进资源目录的 `mpv.exe` —— 待实现
+/// 2. 便携模式：与主程序同目录的 `mpv\mpv.exe` 或 `mpv.exe`（免安装版自带）
+/// 3. PATH 中的 `mpv`
 fn resolve_mpv_exe() -> Result<String, String> {
     if let Ok(p) = std::env::var("IPLAYER_MPV_PATH") {
         let p = p.trim();
@@ -160,11 +160,26 @@ fn resolve_mpv_exe() -> Result<String, String> {
         }
     }
 
+    if let Some(exe) = bundled_mpv_exe() {
+        return Ok(exe);
+    }
+
     if command_on_path("mpv") {
         return Ok("mpv".to_string());
     }
 
     Err("未找到 mpv：请安装 mpv 并加入 PATH，或设置环境变量 IPLAYER_MPV_PATH 指向 mpv.exe".to_string())
+}
+
+/// 便携模式：查找主程序同目录下的 mpv（`mpv\mpv.exe` 或 `mpv.exe`）
+fn bundled_mpv_exe() -> Option<String> {
+    let exe = std::env::current_exe().ok()?;
+    let dir = exe.parent()?;
+    let candidates = [dir.join("mpv").join("mpv.exe"), dir.join("mpv.exe")];
+    candidates
+        .iter()
+        .find(|c| c.is_file())
+        .map(|c| c.to_string_lossy().into_owned())
 }
 
 /// 检查命令是否在 PATH 中可执行

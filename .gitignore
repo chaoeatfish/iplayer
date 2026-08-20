@@ -8,6 +8,7 @@ src-tauri/gen/schemas
 
 # 构建产物
 *.log
+release/
 
 # 编辑器
 .vscode/
