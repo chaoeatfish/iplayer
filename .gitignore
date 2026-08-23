@@ -1,17 +1,35 @@
 # 依赖
-node_modules
-dist
-
-# Rust / Tauri
-src-tauri/target
-src-tauri/gen/schemas
+node_modules/
 
 # 构建产物
+target/
+dist/
+*.pdb
+
+# libmpv 运行时（太大，不纳入版本控制）
+libmpv/libmpv-2.dll
+libmpv/libmpv.dll.a
+libmpv/mpv.lib
+
+# Tauri 生成文件
+src-tauri/gen/
+
+# 临时文件
+error.txt
+output.txt
 *.log
+
+# 发布目录
 release/
+
+# 测试报告
+test-report.json
 
 # 编辑器
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# mimocode
+.mimocode/

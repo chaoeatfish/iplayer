@@ -1,0 +1,17 @@
+[package]
+name = "iplayer"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.34", default-features = false, features = ["glow"] }
+egui = "0.34"
+egui_glow = "0.34"
+glow = "0.17"
+libmpv2 = { version = "5", features = ["render"] }
+libmpv2-sys = "4"
+rfd = "0.15"
+libloading = "0.8"
+
+[profile.release]
+opt-level = 2

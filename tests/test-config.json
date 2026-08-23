@@ -1,0 +1,15 @@
+{
+  "testVideos": {
+    "mp4": "D:\\test-videos\\test.mp4",
+    "mkv": "D:\\test-videos\\test.mkv",
+    "avi": "D:\\test-videos\\test.avi"
+  },
+  "testSubtitles": {
+    "srt": "D:\\test-videos\\test.srt",
+    "ass": "D:\\test-videos\\test.ass"
+  },
+  "timeout": 10000,
+  "skipUiTests": false,
+  "reportPath": "./test-report.json",
+  "logLevel": "info"
+}
